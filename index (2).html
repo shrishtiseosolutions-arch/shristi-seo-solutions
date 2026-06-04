@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shristi SEO Solutions – IT & Digital Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3fa8;
+    --blue-dark: #0d2670;
+    --green: #5db62b;
+    --green-dark: #3d8a19;
+    --gray: #f4f6fb;
+    --text: #141c2e;
+    --muted: #5a6376;
+    --white: #ffffff;
+    --radius: 14px;
+    --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,63,168,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 70px;
+    box-shadow: 0 2px 24px rgba(26,63,168,0.07);
+  }
+  .nav-logo img { height: 44px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600;
+    color: var(--text); text-decoration: none; letter-spacing: 0.03em;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--green); transform: scaleX(0);
+    transition: transform var(--transition); border-radius: 2px;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white; padding: 0.5rem 1.4rem; border-radius: 50px;
+    font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+    text-decoration: none; transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(26,63,168,0.3);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,63,168,0.4); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0a1a5c 0%, #1a3fa8 45%, #0d5c2e 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 100px 5vw 60px;
+  }
+  .hero-particles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-particles span {
+    position: absolute; border-radius: 50%;
+    background: rgba(93,182,43,0.15);
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-particles span:nth-child(1) { width: 300px; height: 300px; top: -80px; right: -60px; animation-delay: 0s; }
+  .hero-particles span:nth-child(2) { width: 180px; height: 180px; bottom: 10%; left: 5%; animation-delay: 2s; background: rgba(26,63,168,0.25); }
+  .hero-particles span:nth-child(3) { width: 100px; height: 100px; top: 40%; right: 20%; animation-delay: 4s; }
+  @keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; width: 100%; position: relative; z-index: 2; }
+  .hero-text { color: white; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(93,182,43,0.2); border: 1px solid rgba(93,182,43,0.4);
+    color: #7de84a; padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: #7de84a; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+  .hero-h1 em { font-style: normal; color: #7de84a; }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 2rem; animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.45s ease both; }
+  .btn-primary {
+    background: var(--green); color: white;
+    padding: 0.8rem 2rem; border-radius: 50px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: all var(--transition);
+    box-shadow: 0 4px 20px rgba(93,182,43,0.4);
+  }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(93,182,43,0.5); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.4); color: white;
+    padding: 0.8rem 2rem; border-radius: 50px;
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all var(--transition);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; animation: fadeUp 0.6s 0.6s ease both; }
+  .stat-box { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: #7de84a; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+  .hero-visual { position: relative; animation: fadeUp 0.8s 0.3s ease both; }
+  .ai-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px); color: white;
+  }
+  .ai-card-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: #7de84a; margin-bottom: 0.8rem; }
+  .rank-bar-wrap { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
+  .rank-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); width: 80px; }
+  .rank-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .rank-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green), #7de84a); animation: growBar 1.5s ease both; }
+  @keyframes growBar { from { width: 0 !important; } }
+  .rank-val { font-size: 0.78rem; font-weight: 600; color: #7de84a; width: 30px; text-align: right; }
+
+  .ai-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .metric-pill { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 0.7rem; text-align: center; }
+  .metric-pill .val { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: white; }
+  .metric-pill .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5vw; }
+  .section-eyebrow { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--green); margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 3rem; }
+  .center { text-align: center; }
+  .center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--gray); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: white; border-radius: var(--radius); padding: 2rem;
+    border: 1px solid rgba(26,63,168,0.08);
+    transition: all var(--transition); cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    transform: scaleX(0); transition: transform var(--transition);
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,63,168,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(26,63,168,0.08), rgba(93,182,43,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── WHY US ── */
+  #why { background: linear-gradient(145deg, #0a1a5c, #1a3fa8); color: white; }
+  #why .section-title { color: white; }
+  #why .section-sub { color: rgba(255,255,255,0.7); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .why-points { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-point { display: flex; gap: 1rem; align-items: flex-start; }
+  .why-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 10px; background: rgba(93,182,43,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .why-point h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.3rem; }
+  .why-point p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .why-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .why-metric { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+  .why-metric .big { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #7de84a; }
+  .why-metric .sm { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+
+  /* ── PACKAGES ── */
+  #packages { background: white; }
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .pkg-card {
+    border-radius: var(--radius); padding: 2.2rem; border: 2px solid rgba(26,63,168,0.1);
+    transition: all var(--transition); position: relative; overflow: hidden;
+  }
+  .pkg-card.featured { border-color: var(--blue); background: linear-gradient(160deg, #f0f4ff 0%, #f7fff0 100%); }
+  .pkg-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--green); color: white; font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+  }
+  .pkg-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .pkg-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .pkg-price { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--blue); margin-bottom: 1.5rem; }
+  .pkg-price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+  .pkg-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+  .pkg-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .pkg-btn {
+    display: block; text-align: center; padding: 0.75rem 1rem;
+    border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; transition: all var(--transition);
+  }
+  .pkg-card.featured .pkg-btn { background: var(--blue); color: white; }
+  .pkg-card:not(.featured) .pkg-btn { border: 2px solid var(--blue); color: var(--blue); }
+  .pkg-card:hover .pkg-btn { transform: translateY(-2px); }
+  .pkg-card:not(.featured) .pkg-btn:hover { background: var(--blue); color: white; }
+
+  /* ── BLOG ── */
+  #blog { background: var(--gray); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .blog-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid rgba(26,63,168,0.08); transition: all var(--transition);
+  }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(26,63,168,0.1); }
+  .blog-img { height: 180px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .blog-body { padding: 1.5rem; }
+  .blog-tag { font-size: 0.75rem; font-weight: 700; color: var(--green); font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .blog-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.6rem; }
+  .blog-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .blog-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 1rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: white; }
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; max-width: 1100px; margin: 0 auto; align-items: start; }
+  .contact-info h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .contact-icon { width: 42px; height: 42px; min-width: 42px; border-radius: 10px; background: linear-gradient(135deg, rgba(26,63,168,0.1), rgba(93,182,43,0.1)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .contact-item h5 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .contact-item p { font-size: 0.9rem; color: var(--muted); }
+  .contact-form { background: var(--gray); border-radius: var(--radius); padding: 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; font-family: 'Syne', sans-serif; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.75rem 1rem; border: 1.5px solid rgba(26,63,168,0.12);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    background: white; color: var(--text); outline: none;
+    transition: border-color var(--transition);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 0.9rem; border: none; border-radius: 50px; cursor: pointer;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    transition: all var(--transition); box-shadow: 0 4px 16px rgba(26,63,168,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,63,168,0.4); }
+  .success-msg { display: none; background: rgba(93,182,43,0.1); border: 1px solid var(--green); color: var(--green-dark); padding: 1rem; border-radius: 8px; font-weight: 600; text-align: center; margin-top: 1rem; }
+
+  /* ── FOOTER ── */
+  footer { background: #0a1530; color: rgba(255,255,255,0.7); padding: 60px 5vw 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand img { height: 40px; margin-bottom: 1rem; filter: brightness(0) invert(1) opacity(0.9); }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { font-size: 0.87rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition); }
+  .footer-col ul a:hover { color: var(--green); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.83rem; }
+  .social-links { display: flex; gap: 0.7rem; }
+  .social-link { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; text-decoration: none; color: rgba(255,255,255,0.7); transition: all var(--transition); }
+  .social-link:hover { background: var(--green); color: white; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .hero-visual { display: none; }
+    .why-grid, .contact-wrapper { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  .mob-menu {
+    display: none; position: fixed; inset: 0; background: white; z-index: 998;
+    flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mob-menu.open { display: flex; }
+  .mob-menu a { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text); text-decoration: none; }
+  .mob-menu-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <a href="#home"><img src="logo.png" alt="Shristi SEO Solutions" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"><span style="display:none; font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; color:var(--blue)">SHRISTI <span style="color:var(--green)">SEO</span></span></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Free Quote</a>
+  <div class="hamburger" onclick="document.querySelector('.mob-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mob-menu">
+  <span class="mob-menu-close" onclick="document.querySelector('.mob-menu').classList.remove('open')">✕</span>
+  <a href="#home" onclick="document.querySelector('.mob-menu').classList.remove('open')">Home</a>
+  <a href="#services" onclick="document.querySelector('.mob-menu').classList.remove('open')">Services</a>
+  <a href="#packages" onclick="document.querySelector('.mob-menu').classList.remove('open')">Packages</a>
+  <a href="#blog" onclick="document.querySelector('.mob-menu').classList.remove('open')">Blog</a>
+  <a href="#contact" onclick="document.querySelector('.mob-menu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-particles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span> Google's Trusted Digital Partner</div>
+      <h1 class="hero-h1">Rank Higher.<br><em>Grow Faster.</em><br>Win Online.</h1>
+      <p class="hero-sub">Shristi SEO Solutions delivers world-class SEO, Web Design, Social Media Marketing & Digital Strategy — built to scale your business globally.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Start Growing Today →</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-box"><div class="stat-num">98%</div><div class="stat-label">Success Rate</div></div>
+        <div class="stat-box"><div class="stat-num">8+</div><div class="stat-label">Years Exp.</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ai-card">
+        <div class="ai-card-title">📈 Live SEO Performance Dashboard</div>
+        <div class="rank-bar-wrap"><span class="rank-label">Organic Traffic</span><div class="rank-bar"><div class="rank-fill" style="width:92%"></div></div><span class="rank-val">+92%</span></div>
+        <div class="rank-bar-wrap"><span class="rank-label">Domain Authority</span><div class="rank-bar"><div class="rank-fill" style="width:78%"></div></div><span class="rank-val">78</span></div>
+        <div class="rank-bar-wrap"><span class="rank-label">Keyword Rankings</span><div class="rank-bar"><div class="rank-fill" style="width:85%"></div></div><span class="rank-val">Top 3</span></div>
+        <div class="rank-bar-wrap"><span class="rank-label">Conversion Rate</span><div class="rank-bar"><div class="rank-fill" style="width:65%"></div></div><span class="rank-val">6.5%</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-title">🤖 AI-Powered Insights</div>
+        <div class="ai-metrics">
+          <div class="metric-pill"><div class="val">↑47</div><div class="lbl">Positions Gained</div></div>
+          <div class="metric-pill"><div class="val">3.2s</div><div class="lbl">Avg Page Speed</div></div>
+          <div class="metric-pill"><div class="val">2.8M</div><div class="lbl">Impressions</div></div>
+          <div class="metric-pill"><div class="val">4.9★</div><div class="lbl">Client Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="center">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Comprehensive Digital Solutions</h2>
+    <p class="section-sub">From search visibility to stunning websites — we handle every aspect of your digital presence with expert precision.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Website Design & Development</h3>
+      <p>Stunning, fast, mobile-first websites built to convert visitors into customers. Custom design tailored to your brand.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <h3>SEO & Link Building</h3>
+      <p>Data-driven SEO strategies and high-authority link building that push your site to Page 1 of Google — and keep it there.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Social Media Marketing</h3>
+      <p>Grow your audience and engagement across Instagram, Facebook, LinkedIn & more with targeted, creative campaigns.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Google Ads Management</h3>
+      <p>Maximize ROI with expertly managed Google Ads campaigns — precise targeting, smart bidding, and full transparency.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📍</div>
+      <h3>Local Listing Optimization</h3>
+      <p>Dominate local searches. We optimize your listings on Google Maps, Bing Places, and 50+ directories.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Logo & Brand Design</h3>
+      <p>Memorable logos and complete brand identities that tell your story, build trust, and stand out from the competition.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📲</div>
+      <h3>Mobile App Development</h3>
+      <p>Native and cross-platform mobile apps for iOS and Android — from concept to launch, built for performance and scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛒</div>
+      <h3>E-Commerce Setup</h3>
+      <p>Full e-commerce solutions on Shopify, WooCommerce & more — payment gateways, product management, and conversion optimization.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h3>GMB & Meta Ads</h3>
+      <p>Professional Google My Business setup and high-converting Meta (Facebook/Instagram) ad campaigns that drive real results.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌍</div>
+      <h3>Domain & Hosting</h3>
+      <p>Reliable domain registration and blazing-fast managed hosting with 99.9% uptime guarantee and 24/7 support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-eyebrow" style="color:#7de84a">Why Choose Us</div>
+      <h2 class="section-title">We Don't Just Promise — We Deliver</h2>
+      <p class="section-sub">With 8+ years of experience and 500+ satisfied clients globally, we bring measurable results backed by strategy and data.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-icon">🎯</div>
+          <div><h4>100% Transparent Reporting</h4><p>Weekly & monthly reports with clear KPIs. You always know exactly what we're doing and why.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">⚡</div>
+          <div><h4>AI-Powered SEO Strategy</h4><p>We combine human expertise with cutting-edge AI tools for faster, more accurate SEO results.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">🌍</div>
+          <div><h4>International Experience</h4><p>We've delivered successful campaigns for clients across USA, UK, Australia, Canada, and UAE.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">🤝</div>
+          <div><h4>Dedicated Account Manager</h4><p>A single point of contact who knows your business inside out — available when you need them.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-metric"><div class="big">500+</div><div class="sm">Projects Completed</div></div>
+      <div class="why-metric"><div class="big">98%</div><div class="sm">Client Retention Rate</div></div>
+      <div class="why-metric"><div class="big">8+</div><div class="sm">Years Experience</div></div>
+      <div class="why-metric"><div class="big">4.9★</div><div class="sm">Average Review Score</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="center">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">Transparent Packages for Every Business</h2>
+    <p class="section-sub">Choose the plan that fits your goals. All packages include dedicated support and detailed reporting.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-desc">Perfect for new businesses entering the digital space.</div>
+      <div class="pkg-price">₹15,000 <span>/ month</span></div>
+      <ul class="pkg-features">
+        <li>Website Audit & Setup</li>
+        <li>On-Page SEO (10 pages)</li>
+        <li>5 High-Quality Backlinks</li>
+        <li>Google My Business Setup</li>
+        <li>Monthly Report</li>
+        <li>Email Support</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Get Started</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Growth</div>
+      <div class="pkg-desc">For businesses ready to scale with powerful SEO + Ads.</div>
+      <div class="pkg-price">₹35,000 <span>/ month</span></div>
+      <ul class="pkg-features">
+        <li>Full SEO (30 pages)</li>
+        <li>20 Authority Backlinks</li>
+        <li>Google Ads Management</li>
+        <li>Social Media (2 platforms)</li>
+        <li>Meta Ads Campaign</li>
+        <li>Weekly Reports + Call</li>
+        <li>Dedicated Account Manager</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Get Started</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Enterprise</div>
+      <div class="pkg-desc">End-to-end digital domination for established brands.</div>
+      <div class="pkg-price">Custom <span>pricing</span></div>
+      <ul class="pkg-features">
+        <li>Full Website Redesign</li>
+        <li>Unlimited SEO Pages</li>
+        <li>50+ Premium Backlinks</li>
+        <li>Full PPC Management</li>
+        <li>Social Media (all platforms)</li>
+        <li>Mobile App Development</li>
+        <li>E-Commerce Setup</li>
+        <li>Priority 24/7 Support</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="center">
+    <div class="section-eyebrow">Insights</div>
+    <h2 class="section-title">Digital Marketing Blog</h2>
+    <p class="section-sub">Stay ahead with expert tips, SEO trends, and digital marketing strategies from our team.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img">📈</div>
+      <div class="blog-body">
+        <div class="blog-tag">SEO Strategy</div>
+        <h3>10 SEO Tactics That Actually Work in 2025</h3>
+        <p>Google's algorithm has evolved dramatically. Here are the proven tactics our team uses to rank clients #1.</p>
+        <div class="blog-meta"><span>June 2025</span><span>7 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">📱</div>
+      <div class="blog-body">
+        <div class="blog-tag">Social Media</div>
+        <h3>How to Build a Winning Instagram Strategy for Your Brand</h3>
+        <p>From content calendars to reels — learn how to turn Instagram into a powerful sales channel for your business.</p>
+        <div class="blog-meta"><span>May 2025</span><span>5 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">🛒</div>
+      <div class="blog-body">
+        <div class="blog-tag">E-Commerce</div>
+        <h3>Why Your E-Commerce Store Isn't Converting (And How to Fix It)</h3>
+        <p>We analyzed 100+ online stores. These are the most common conversion killers — and the simple fixes that work.</p>
+        <div class="blog-meta"><span>April 2025</span><span>6 min read</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="center" style="margin-bottom: 3rem;">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Grow Your Business Together</h2>
+    <p class="section-sub">Tell us about your project and we'll get back to you within 24 hours with a customized strategy.</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div><h5>Email</h5><p>info@shristiseosolutions.com</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><h5>Phone / WhatsApp</h5><p>+91 98765 43210</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><h5>Location</h5><p>India (Serving clients worldwide — USA, UK, Australia, UAE)</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div><h5>Working Hours</h5><p>Mon–Sat: 9 AM – 7 PM IST</p></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John" id="fname">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" id="lname">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@company.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+1 555 000 0000" id="phone">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select id="service">
+          <option value="">-- Select a Service --</option>
+          <option>Website Design & Development</option>
+          <option>SEO & Link Building</option>
+          <option>Social Media Marketing</option>
+          <option>Google Ads Management</option>
+          <option>Local Listing Optimization</option>
+          <option>Logo Design</option>
+          <option>Mobile App Development</option>
+          <option>E-Commerce Setup</option>
+          <option>GMB & Meta Ads</option>
+          <option>Domain & Hosting</option>
+          <option>Full Package / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Project</label>
+        <textarea placeholder="Briefly describe your business goals and what you're looking to achieve..." id="message"></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message & Get Free Consultation 🚀</button>
+      <div class="success-msg" id="successMsg">✅ Thank you! We'll contact you within 24 hours with a customized plan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Shristi SEO Solutions" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <p style="display:none; font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:white; margin-bottom:0.8rem">SHRISTI <span style="color:#7de84a">SEO</span> SOLUTIONS</p>
+      <p>Your trusted partner for IT & Digital Marketing Solutions. Growing businesses globally since 2016.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Website Design</a></li>
+        <li><a href="#services">SEO & Link Building</a></li>
+        <li><a href="#services">Social Media</a></li>
+        <li><a href="#services">Google Ads</a></li>
+        <li><a href="#services">E-Commerce</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@shristiseosolutions.com">info@shristiseosolutions.com</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Shristi SEO Solutions. All rights reserved. IT & Digital Marketing Solutions.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">f</a>
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit() {
+  const fname = document.getElementById('fname').value;
+  const email = document.getElementById('email').value;
+  const service = document.getElementById('service').value;
+  const message = document.getElementById('message').value;
+  if (!fname || !email || !service) {
+    alert('Please fill in Name, Email, and Service fields.');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  document.querySelector('.form-submit').disabled = true;
+  document.querySelector('.form-submit').textContent = 'Message Sent ✓';
+  document.querySelector('.form-submit').style.background = 'var(--green)';
+}
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.service-card, .blog-card, .pkg-card, .why-point').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
